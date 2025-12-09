@@ -1,0 +1,309 @@
+﻿@model IEnumerable<WebApplication1.Models.Prodcuts>
+
+@{
+    ViewBag.Title = "DanhSach";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@{
+    var categories = ViewData["Cat"] as List<WebApplication1.Models.Categories>;
+    var listimg = ViewData["img"] as List<WebApplication1.Models.ImgProducts>;
+
+}
+
+
+
+@section header{
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+
+    <link href="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+
+}
+
+
+<p>
+    @Html.ActionLink("Create New", "ThemSanPham")
+</p>
+
+<label for="roleFilter">Lọc trạng thái:</label>
+<select id="roleFilter" class="form-control" style="width: 200px; display: inline-block; margin-left: 10px;">
+    <option value="">Chon tat ca</option>
+    @*@foreach (var i in tran)
+    {
+        <option value="@i.TransactStatusID">@i.Status</option>
+    }*@
+</select>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProductName)
+                        </th>
+
+                        <th>
+                            Danh muc
+                        </th>
+                        <th>anh</th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Price)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Discount)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.DateCreate)
+                        </th>
+                       
+                        <th>
+                            @Html.DisplayNameFor(model => model.Bestseller)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Homeflag)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Active)
+                        </th>
+
+
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.uniStock)
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr id="id_@item.ProductID">
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProductName)
+                            </td>
+
+                            <td>
+
+                                @foreach (var cat in categories)
+                                {
+                                    if (cat.CatID == item.CatID)
+                                    {
+                                        <span>@cat.CatName</span>
+                                    }
+                                    else
+                                    {
+                                        <span></span>
+                                    }
+                                }
+                            </td>
+                            <td>
+
+                                @{
+                                    var tim = listimg.Where(i => i.ProductID == item.ProductID).ToList();
+                                    var anh = tim.FirstOrDefault(a => a.IsPrimary == true);
+                                    if (anh != null)
+                                    {
+                                        <button type="button" class="ideitanh" data-toggle="modal" data-target="#myModal">
+                                            <img style="width:80px" src="@anh.UrlImg" data-id="@item.ProductID" class="img1" />
+
+                                        </button>
+
+
+                                    }
+                                    else
+                                    {
+                                        <span></span>
+                                    }
+                                }
+
+                            </td>
+                            <td>
+
+                                @String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", item.Price) VNĐ
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Discount)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DateCreate)
+                            </td>
+                           
+                            <td class="check" data-id="@item.ProductID" data-type="Homeflag">
+                                <i class="fa-solid @(item.Homeflag ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon" style=""></i>
+                            </td>
+
+                            <td class="check" data-id="@item.ProductID" data-type="Bestseller">
+                                <i class="fa-solid @(item.Bestseller ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon"></i>
+                            </td>
+
+                            <td class="check" data-id="@item.ProductID" data-type="Active">
+                                <i class="fa-solid @(item.Active ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon"></i>
+                            </td>
+
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.uniStock)
+                            </td>
+                            <td>
+                                @Html.ActionLink("Sua", "SuaSanPham", new { id = item.ProductID }) |
+                                @Html.ActionLink("Details", "Chitiet", new { id = item.ProductID }) |
+                                <button class="Button hello" data-id="@item.ProductID">Xoa</button>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+                
+
+            </table>
+
+        </div>
+    </div>
+</div>
+<div id="dilog">
+    <iframe id="myframe" style="border:0;width:100%;height:100%"></iframe>
+</div>
+
+@section Scripts{
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+    <!-- Page level plugins -->
+    <script src="~/Areas/Admin/Data/vendor/datatables/jquery.dataTables.min.js"></script>
+
+    <script src="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="~/Areas/Admin/Data/js/demo/datatables-demo.js"></script>
+    <script>
+
+
+        $(document).ready(function () {
+            $(".hello").click(function () {
+                var id = $(this).data('id');
+                console.log(typeof (id));
+                var conf = confirm("ban chac muon xoa khong");
+                if (conf) {
+                    $.ajax({
+                        url: '/Admin/SanPham/XoaSanPham',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                $('#id_' + id).remove();
+                            }
+                            console.log(rs);
+                        }
+                    })
+
+                }
+
+            });
+
+            //$('.check').click(function () {
+            //    var id = $(this).data('id');
+
+            //    $.ajax({
+            //        url: '/Admin/SanPham/check',
+            //        type: 'POST',
+            //        data: { id: id},
+            //        success: function (rs) {
+            //            if (rs.success) {
+            //                if (rs.success) {
+            //                    // Cập nhật class theo giá trị Homeflag trả về
+            //                    if (rs.Homflag === true) {
+            //                        $icon.removeClass('fa-xmark').addClass('fa-check');
+            //                    } else {
+            //                        $icon.removeClass('fa-check').addClass('fa-xmark');
+            //                    }
+            //                }
+            //            }
+
+            //        }
+            //    })
+            //})
+            $('.check').click(function () {
+                var $this = $(this);
+                var id = $this.data('id');
+                var type = $this.data('type'); // ví dụ: "Homeflag", "Bestseller", "Active"
+                var $icon = $this.find('i.toggle-icon');
+
+                $.ajax({
+                    url: '/Admin/SanPham/check', // controller xử lý chung
+                    type: 'POST',
+                    data: { id: id, type: type },
+                    success: function (rs) {
+                        if (rs.success) {
+                            // update icon dựa theo trạng thái mới
+                            if (rs.newValue === true) {
+                                $icon.removeClass('fa-xmark text-danger').addClass('fa-check').css('color', 'green');
+                            } else {
+                                $icon.removeClass('fa-check text-success').addClass('fa-xmark').css('color', 'red');
+                            }
+
+                        }
+                    }
+                });
+            });
+
+
+
+
+            $('#dilog').dialog({
+                autoOpen: false,
+                show: "fade",
+                hide: "fade",
+                model: true,
+                height: '600',
+                width: '700',
+                resizable: true,
+                title: 'Quan ly anh san pham',
+                close: function () {
+                    window.location.reload();
+                }
+            })
+
+            $('.img1').click(function () {
+                var id = $(this).attr("data-id");
+                $('#myframe').attr("src", "/Admin/ImgSanPham/Index?id=" + id);
+                $('#dilog').dialog('open');
+
+            })
+
+
+        });
+
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#roleFilter").on("change", function () {
+                var selectedRole = $(this).val();
+                $("#dataTable tbody tr").each(function () {
+                    var roleValue = $(this).find("td:eq(2)").text().trim();
+                    if (selectedRole === "" || roleValue === selectedRole) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        });
+
+
+
+    </script>
+
+
+}

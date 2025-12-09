@@ -1,0 +1,58 @@
+﻿@model PagedList.IPagedList<WebApplication1.Models.TinTuc>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="home_news">
+    <span class="size">Trang chủ</span>
+    <span>»</span>
+    <span class="size">Tin tức</span>
+</div>
+
+
+<div class="news news1">
+
+    <div class="container ">
+        <div class="d-flex flex-wrap">
+            @foreach (var item in Model)
+            {
+
+                <div class="col-md-4  " style="width:33.3%;margin-bottom:10px">
+                    <div style="flex:1 ;padding:0 10px 0 10px">
+                        <div style="width:100% ;height:240px"><a href="~/TinTuc/Chitiet?id=@item.IDTinTuc"><img class="mx-auto d-block imgNes" style="" src="@item.UrlHinhAnh" alt=""></a></div>
+                        <div class="" style="font-size:14px ;padding:0;">@item.Name </div>
+                        <div class="lan1 p-0">@item.Title </div>
+                        <a href="#" class="news-red">xem thêm</a>
+
+                    </div>
+
+                </div>
+
+
+
+
+
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Hiển thị phân trang -->
+<div class="pagination-container">
+    @Html.PagedListPager(Model, page => Url.Action("Index","TinTuc",new { page}),
+        new PagedListRenderOptions
+        {
+            Display = PagedListDisplayMode.IfNeeded, // Chỉ hiển thị khi cần
+            MaximumPageNumbersToDisplay = 3, // Chỉ hiển thị 3 trang
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never, // Ẩn nút về trang đầu tiên
+            DisplayLinkToLastPage = PagedListDisplayMode.Never, // Ẩn nút về trang cuối cùng
+            DisplayLinkToNextPage = PagedListDisplayMode.Always, // Luôn hiển thị nút `>`
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always, // Luôn hiển thị nút `<`
+            DisplayEllipsesWhenNotShowingAllPageNumbers = false // ✅ Bỏ dấu "..."
+        })
+</div>  
+
+    
+

@@ -1,0 +1,90 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="sision-one">
+    <a href="#"><img src="~/Content/images/images-02.png" alt=""></a>
+</div>
+
+
+<!-- sision-two -->
+<!-- sision-two end -->
+<!-- sison-three -->
+
+@Html.Action("SPHot", "Home")
+
+
+
+@Html.Action("SpMoi", "Home")
+
+<!-- sison-three end  -->
+<!-- sision-four -->
+
+@Html.Action("DeMeBe", "Home")
+
+@Html.Action("DoCongNghe", "Home")
+@Html.Action("DoDetMay", "Home")
+<!-- sision-four end -->
+<!-- sision-five -->
+
+
+
+<!-- sision-six end -->
+<!-- news -->
+
+<div class="news">
+    <div class="container">
+        <div class="thao">TIN TỨC</div>
+        <div class="inner-wrap row" style="display:flex;justify-content:center ">
+            <div class="box2" style="width:24%">
+                <a href="#"><img src="~/Content/images/new-1.jpeg" alt="" style="width:100%"></a>
+                <div class="lan">5 bước khai trương cửa hàng để kinh doanh thành công rực rỡ </div>
+                <div class="lan1">khai trương cửa hàngkinh doanh cần chuẩn bị những gì? mâm cúng khai trương cửa hàng gồm những gì? hãy cùng tham khảo bài viết dưới đây để được giải đáp được </div>
+                <a href="#" class="news-red">xem thêm</a>
+            </div>
+            <div class="box2" style="width:24%">
+                <a href="#"><img src="~/Content/images/new-2.jpeg" alt=""  style="width:100%"></a>
+                <div class="lan">Gợi ý 20+ món ăn ngày tết 2024 thơm ngon ,dễ làm đãi khách </div>
+                <div class="lan1">Những món ăn ngày tết là một trong những hương vị không thể thiếu trong đời sống người việt ,góp phần làm phong phú thêm nền văn hóa ẩm thực việt vốn </div>
+                <a href="#" class="news-red">xem thêm</a>
+            </div>
+            <div class="box2" style="width:24%">
+                <a href="#"><img src="~/Content/images/new-3.jpeg" alt=""  style="width:100%"></a>
+                <div class="lan">6+ vật phẩm phong phú hút tài lộc ,may mắn năm 2024 </div>
+                <div class="lan1">Vật phẩm phòn thủy từ lâu đã hiện diện trong cuộc sống hằng ngày của người dân việt .Trên đây là top 6+ vật phẩm phong thủy hút tài lộc may mắn năm </div>
+                <a href="#" class="news-red">xem thêm</a>
+            </div>
+            <div class="box2" style="width:24%">
+                <a href="#"><img src="~/Content/images/new-4.jpeg" alt=""  style="width:100%"></a>
+                <div class="lan">Cách gửi hàng qua bưi điện  tại nhà đơn giản và nhanh chóng </div>
+                <div class="lan1">Gửi hàng qua bưi điẹn như thế nào để tiết kiệm ? Cách gói hàng qua bưi điẹn đảm bảo an toàn ,hay da dung nhanh giải đáp thắc mắc trên trong bài viết dưới đây</div>
+                <a href="#" class="news-red">xem thêm</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            $.ajax({
+                url: '/ShoppingCart/GetnumberCart',
+                method: "GET",
+                success: function (rs) {
+                    if (rs.success) {
+                        $('#text13').text(rs.totalQuantity);
+                        console.log("thanh cong chua em");
+                    }
+                }
+            })
+
+        });
+    </script>
+}
+
+
+<!-- news end -->

@@ -1,0 +1,188 @@
+﻿@model IEnumerable<WebApplication1.Models.Account>
+
+@{
+    ViewBag.Title = "Danhsach";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+@section header{
+
+    <link href="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+}
+
+<p>
+    @Html.ActionLink("Create New", "Themmoi")
+</p>
+
+
+<label for="roleFilter">Lọc theo quyền:</label>
+<select id="roleFilter" class="form-control" style="width: 200px; display: inline-block; margin-left: 10px;">
+    <option value="">Tất cả</option>
+    <option value="1">Admin</option>
+    <option value="2">User</option>
+    <option value="3">Guest</option>
+</select>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Dien thoai</th>
+                        <th>Email</th>
+                        <th>Active</th>
+                        <th>Ten</th>
+                        <th>Quyen</th>
+                        <th>Ngay tao</th>
+                        <th>LastLogin</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                @*<tfoot>
+                        <tr>
+                            <th>ID</th>
+                            <th>Dien thoai</th>
+                            <th>Email</th>
+                            <th>Active</th>
+                            <th>Ten</th>
+                            <th>Quyen</th>
+                            <th>Ngay tao</th>
+                            <th>LastLogin</th>
+                            <th></th>
+                        </tr>
+                    </tfoot>*@
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.AccountID)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Phone)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+
+
+                            <td style="width:133px">
+                                @{
+                                    if (item.Active == true)
+                                    {
+                                        <span>Hoat dong</span>
+                                    }
+                                    else
+                                    {
+                                        <span> dung Hoat dong</span>
+                                    }
+
+                                }
+
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Fullname)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RoleID)
+                                @{
+
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreateDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.LastLogin)
+                            </td>
+                            <td>
+                                @Html.ActionLink("Edit", "Sua", new { id = item.AccountID }) |
+                                @Html.ActionLink("Details", "Details", new { id = item.AccountID }) |
+                                <button class="delete" data-id="@item.AccountID">xoa</button>
+                               
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts{
+    <!-- Page level plugins -->
+    <script src="~/Areas/Admin/Data/vendor/datatables/jquery.dataTables.min.js"></script>
+
+    <script src="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="~/Areas/Admin/Data/js/demo/datatables-demo.js"></script>
+    @*<script>
+            $(document).ready(function () {
+                var table = $('#dataTable').DataTable();
+
+                $('#roleFilter').on('change', function () {
+                    var selectedRole = $(this).val();
+                    if (selectedRole) {
+                        table.column(5).search('^' + selectedRole + '$', true, false).draw();
+                    } else {
+                        table.column(5).search('').draw();
+                    }
+                });
+            });
+        </script>*@
+
+
+
+    <script>
+        $(document).ready(function () {
+            $("#roleFilter").on("change", function () {
+                var selectedRole = $(this).val();
+                $("#dataTable tbody tr").each(function () {
+                    var roleValue = $(this).find("td:eq(5)").text().trim();
+                    if (selectedRole === "" || roleValue === selectedRole) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        });
+
+
+        $(document).ready(function () {
+            $(".delete").click(function () {
+                var id = $(this).data("id");
+                var con = confirm("ban có  chắc muốn xóa!");
+                if (con) {
+                    $.ajax({
+                        url: '/Admin/TaiKhoan/xoataikhoan',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                location.reload();
+                            }
+                            console.log(rs);
+                        }
+                    })
+                }
+            })
+        })
+    </script>
+
+
+
+}
+
+
+

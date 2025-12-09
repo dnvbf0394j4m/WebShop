@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .titleCus{
+        font-size:30px;
+        margin-bottom:10px;
+        font-weight:bold;
+    }
+    p{
+        margin-bottom:0;
+    }
+    a {
+        color: #252a2b;
+        text-decoration: none;
+        outline: none;
+        cursor:pointer;
+    }
+    .text-green{
+        font-size:15px;
+        margin-bottom:10px;
+        display:block;
+        clear:both;
+    }
+</style>
+
+<div class="container" style="margin-top:100px;max-width:1100px">
+   <div class="d-flex justify-content-center titleCus">Tai Khoan</div>
+   <div class="d-flex justify-content-around">
+       @*LEFT*@
+       <div class="col-md-6" style="padding:15px">
+           <p style="font-weight:bold;font-size:19px;border-bottom:1px black solid;padding-bottom:10px">Thong tin tai khoan</p>
+           <p class="text-green">Điểm Tích lũy của bạn:</p>
+           <p class="text-green">Cấp độ khách hàng:</p>
+          <a class="text-green" href="~/CustomerInfor/Edit">Thay doi thong tin tai khoan</a>
+           <a class="text-green">Thay doi mat khau</a>
+           <div class="d-flex align-items-center">
+               <i class="fa-solid fa-right-from-bracket" style="font-size:12px ;margin-right:4px"></i>
+               <p class="text-green" style="margin-bottom:0">Dang xuat</p>
+           </div>
+       </div>
+
+       @*END-LEFT*@
+
+
+       @*RIGHT*@
+   <div class="col-md-6 " style="padding:15px">
+       <p style="font-weight:bold;font-size:19px;border-bottom:1px black solid;padding-bottom:10px">San Pham yeu thich</p>
+       <a class="text-green">San pham yeu thich</a>
+       <a href="~/CustomerInfor/Order" class="text-green">Lich su dat hang</a>
+   </div>
+
+       @*END-RIGHT*@
+   </div>
+</div>
+

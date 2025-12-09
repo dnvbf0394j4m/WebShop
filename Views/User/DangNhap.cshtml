@@ -1,0 +1,55 @@
+﻿@model WebApplication1.Models.LoginViewModel
+@{
+    ViewBag.Title = "DangNhap";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    p{
+        margin-bottom:0;
+    }
+
+</style>
+
+
+<div class="" style="margin-top:100px">
+   <div class="container" style="max-width: 600px; border: 1px #ccc solid" >
+       <div class="d-flex">
+           <div class="col-md-6" style="text-align: center; padding: 5px 0; border-bottom: 1px #10a2f7 solid">
+               <p>DANG NHAP</p>
+           </div>
+           <div class="col-md-6" style="text-align:center;padding:5px 0;cursor:pointer">
+               <a href="/User/DangKy">DANG KY</a>
+           </div>
+            
+       </div>
+       <form action="/User/DangNhap" method="post">
+           <div class="form-group" style="padding:6px">
+               <input type="text" name="Email" value="@Model.Email" placeholder="nhap email hoac ten dang nhap" style="width: 100%; padding: 10px; border: none; border-bottom: 1px #ccc solid;font-size:14px" class="validate[required]" />
+               @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+           </div>
+           <div class="form-group" style="padding:6px">
+               <input type="text" name="Password" value="@Model.Password" placeholder="mat khau" style="width: 100%; padding: 10px; border: none; border-bottom: 1px #ccc solid;font-size:14px" class="validate[required]" />
+               @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+           </div>
+           <button type="submit" class="bg-black text-bg-dark btn mt-2">DANG NHAP</button>
+
+           <div class="row" style="text-align:center" >
+               <a href="#" style="">Quen mat khau?</a>
+               <p>Hoac dang nhap voi</p>
+           </div>
+
+           <div class="d-flex justify-content-between">
+               <div class="col-md-5 d-flex justify-content-center align-items-center" style="background-color: #3b5998" >
+                   <i class="fa-brands fa-square-facebook"></i>
+                   <p class="mb-0 col-md-9">Dang nhap bang Facebook</p>
+               </div>
+               <div class="col-md-5 d-flex justify-content-center align-items-center">
+                   <i class="fa-brands fa-google" style="height:20px"></i>
+                   <p>Dang nhap bang Google</p>
+               </div>
+           </div>
+       </form>
+   </div>
+</div>
+

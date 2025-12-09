@@ -1,0 +1,171 @@
+﻿@model IEnumerable<WebApplication1.Models.Customers>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@section header{
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <link href="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FullName)
+                    </th>
+                   
+                    <th>
+                        @Html.DisplayNameFor(model => model.Address)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Email)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Phone)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LocationID)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.District)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Ward)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CreateDate)
+                    </th>
+                   
+                   
+                   
+                    <th>
+                        @Html.DisplayNameFor(model => model.Active)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FullName)
+                        </td>
+                        
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Address)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Email)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Phone)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LocationID)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.District)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Ward)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CreateDate)
+                        </td>
+                        
+                        
+                        <td>
+                             
+<i class="fa-solid @(item.Active==true ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon"></i>
+                            
+                            
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { id = item.CustomerID }) |
+                            @Html.ActionLink("Details", "Details", new { id = item.CustomerID }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = item.CustomerID })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+
+
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts{
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    <!-- Page level plugins -->
+    <script src="~/Areas/Admin/Data/vendor/datatables/jquery.dataTables.min.js"></script>
+
+    <script src="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="~/Areas/Admin/Data/js/demo/datatables-demo.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            $('#dilog').dialog({
+                autoOpen: false,
+                show: "fade",
+                hide: "fade",
+                model: true,
+                height: '600',
+                width: '700',
+                resizable: true,
+                title: 'Cập nhật đơn hàng',
+                close: function () {
+                    window.location.reload();
+                }
+            })
+            $(document).on("click", ".capnhatDH", function () {
+                var id = $(this).data('id');
+                $('#myframe').attr("src", "/Admin/DonHang/SuaDonHang?id=" + id);
+                $('#dilog').dialog('open');
+            });
+        })
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            $("#roleFilter").on("change", function () {
+                var selectedRole = $(this).val();
+                $("#dataTable tbody tr").each(function () {
+                    var roleValue = $(this).find("td:eq(2)").text().trim();
+                    if (selectedRole === "" || roleValue === selectedRole) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        });
+
+
+
+    </script>
+}

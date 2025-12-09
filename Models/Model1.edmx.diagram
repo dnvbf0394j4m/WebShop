@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b06f6d8a8c94465f86430ce118202572" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="dbMarketModel.Account" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.Customers" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.ImgProducts" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.Locations" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.Roles" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.TinTuc" Width="1.5" PointX="4.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.TransactStatus" Width="1.5" PointX="9.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbMarketModel.Categories" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="dbMarketModel.Prodcuts" Width="1.5" PointX="0.75" PointY="1" />
+        <AssociationConnector Association="dbMarketModel.FK_ImgProducts_Prodcuts" />
+        <EntityTypeShape EntityType="dbMarketModel.OrderDetail" Width="1.5" PointX="7.375" PointY="9.75" />
+        <EntityTypeShape EntityType="dbMarketModel.ChucNang" Width="1.5" PointX="9.375" PointY="9.75" />
+        <EntityTypeShape EntityType="dbMarketModel.Orders" Width="1.5" PointX="0.75" PointY="10.75" />
+        <EntityTypeShape EntityType="dbMarketModel.Promotion" Width="1.5" PointX="11.375" PointY="9.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,56 @@
+﻿@model IEnumerable<WebApplication1.Models.Roles>
+
+@{
+    ViewBag.Title = "DanhSach";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>DanhSach</h2>
+
+<p >
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<div class="card shadow mb-4">
+    
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name Roles</th>
+                        <th>Mieu ta</th>
+                        
+                        <th>#</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                   
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RoleID)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RoleName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+                            <td>
+                                @Html.ActionLink("Chinhsua", "Chinhsua", new { id = item.RoleID }) |
+                                @Html.ActionLink("Details", "Details", new { id = item.RoleID }) |
+                                @Html.ActionLink("Delete", "Delete", new { id = item.RoleID })
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

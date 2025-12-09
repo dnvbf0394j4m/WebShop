@@ -1,0 +1,84 @@
+﻿@model IEnumerable<WebApplication1.Models.TinTuc>
+
+@{
+    ViewBag.Title = "Danhsach";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Danhsach</h2>
+
+<p>
+    @Html.ActionLink("Create New", "themmoi")
+</p>
+<table class="table">
+    <tr>
+        <th>
+           Ten
+        </th>
+        <th>
+           Hinh anh
+        </th>
+        <th>
+            Tieu de
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NgayDang)
+        </th>
+       
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Name)
+        </td>
+        <td>
+            
+            <img src="@item.UrlHinhAnh" style="width:100px;height:100px" />
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Title)
+        </td>
+        <td>
+            
+            @string.Format("{0:dd-MM-yyyy}",item.NgayDang)
+        </td>
+        
+        <td>
+            @Html.ActionLink("Edit", "Chinhsua", new { id=item.IDTinTuc }) |
+            @Html.ActionLink("Details", "ChiTiet", new { id=item.IDTinTuc }) |
+            <button class="delete" data-id="@item.IDTinTuc">xoa</button>
+           
+        </td>
+    </tr>
+}
+
+</table>
+
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $(".delete").click(function () {
+                var id = $(this).data("id");
+                var con = confirm("ban có  chắc muốn xóa!");
+                if (con) {
+                    $.ajax({
+                        url: '/Admin/TinTuc/xoatintuc',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                location.reload();
+                            }
+                            console.log(rs);
+                        }
+                    })
+                }
+            })
+        })
+
+    </script>
+    
+    }

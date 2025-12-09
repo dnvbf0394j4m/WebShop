@@ -1,0 +1,141 @@
+﻿@model IEnumerable<WebApplication1.Models.ImgProducts>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutEmpty.cshtml";
+
+}
+
+<style>
+    /* Cho toàn trang */
+    html, body {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none !important;
+        }
+
+</style>
+<div class="" style="flex:1;">
+    <div class="d-flex justify-content-end" style="">
+        <button style="" class="delete">xoa tat ca</button>
+        <button style="margin-left:20px; border-radius:8px " onclick="OpenCkefinder()" type="button">them anh</button>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" class="checkAll" value="false" /></th>
+                <th>stt</th>
+                <th>anh</th>
+                <th>anh dai dien</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="@item.ImgID">
+                    <td><input type="checkbox" value="false" class="check" onclick="this.value=this.checked ? 'true' : 'false'" /></td>
+                    <td class="dem1">1</td>
+                    <td><img src="@item.UrlImg" style="width:100px" /></td>
+                    @{ if (item.IsPrimary == true)
+                        {
+                            <td><input type="checkbox" checked="checked" /></td>
+                        }
+                        else
+                        {
+                            <td><input type="checkbox" /></td>
+                        }
+                    }
+
+                    <td><button type="button" class="Xoa1" data-id="@item.ImgID">xoa</button></td>
+                </tr>
+            }
+
+        </tbody>
+
+
+    </table>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Đánh số thứ tự các dòng
+            $('tbody tr .dem1').each(function (index) {
+                $(this).text(index + 1);
+            });
+
+            // Xử lý chọn tất cả
+            $('.checkAll').on('change', function () {
+                var isChecked = $(this).is(':checked');
+                $('.check').prop('checked', isChecked).val(isChecked ? "true" : "false");
+                if (isChecked) {
+                    $('.delete').attr("style", "border:2px red solid;border-radius:10px");
+                }
+                else {
+                    $('.delete').attr("style", "opacity:0.3;border-radius:10px");
+                }
+            });
+
+            // Đồng bộ lại trạng thái của .checkAll nếu 1 checkbox bị bỏ chọn
+            $('.check').on('change', function () {
+                var allChecked = $('.check').length === $('.check:checked').length;
+                $('.checkAll').prop('checked', allChecked);
+            });
+        });
+        function OpenCkefinder() {
+            var finder = new CKFinder();
+            finder.selectActionFunction = setFile;
+            finder.popup();
+        }
+
+        function setFile(fileUrl) {
+            //$('input[name=Thumb]').val(fileUrl);
+            //$('#myImage').attr('src', fileUrl);  // Với id
+            AddImg(@ViewBag.Id , fileUrl);
+        }
+
+        function AddImg(id, url) {
+            
+            $.ajax({
+                url: '/Admin/ImgSanPham/ThemAnh',
+                type: 'POST',
+                data: { id:id, url:url },
+                success:function(rs) {
+                    if (rs.succes) {
+                        alert("them thanh cong");
+                        window.location.reload();
+                    }
+                        
+                    
+                }
+            })
+        }
+
+        $('.Xoa1').click(function () {
+            var conf = confirm("ban chac chan muon xoa");
+            var id = $(this).data("id");
+            if (conf) {
+                $.ajax({
+                    url: '/Admin/ImgSanPham/Xoa1Anh',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function (rs) {
+                        if (rs.succes) {
+                            $('.' + id).remove();
+                            alert("xoa thanh thong");
+                        }
+                        else {
+                            alert("that bai");
+                        }
+                        
+                    }
+                })
+            }
+        })
+    </script>
+}

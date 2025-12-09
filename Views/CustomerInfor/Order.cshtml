@@ -1,0 +1,148 @@
+﻿@model List<WebApplication1.Models.OrderWithDetailsViewModel>
+
+@{
+    ViewBag.Title = "Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var listtran = ViewBag.TransactStatus;
+}
+
+<div class="container" style="margin-top:100px">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <h4 class="mb-4 font-weight-bold text-primary">Đơn hàng</h4>
+            <table class="table table-bordered  bg-white shadow-sm">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Đơn hàng</th>
+                        <th>Thông tin đơn hàng</th>
+                        <th>Trạng thái</th>
+                        <th style="width:300px">San pham</th>
+                        <th>Hanh dong</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>ID: @item.Order.OrderID</strong>
+
+                                @if (item.Order.TransactStatusID == 1)
+                                {
+                                    <div style="margin-top:20px">
+                                        <button class="btn-dark btn-delete-order" data-id="@item.Order.OrderID" style=" border-radius: 6px; padding: 3px 14px 3px 14px;">
+                                            huy
+                                        </button>
+                                    </div>
+                                }
+
+                            </td>
+                            <td>
+                                @foreach (var a in listtran)
+                                {
+                                    if (a.TransactStatusID == item.Order.TransactStatusID)
+                                    {
+                                        <p class="mb-1"><strong>@a.Status</strong></p>
+                                    }
+                                }
+
+                            </td>
+                            <td>
+                                <p class="mb-1"><i class="bi bi-calendar"></i> Ngày đặt mua:@string.Format("{0:dd-MM-yyyy}", item.Order.OrderDate)</p>
+                                <p><i class="bi bi-geo-alt"></i> Địa chỉ nhận hàng:@item.Order.City</p>
+
+                            </td>
+                            <td colspan="2">
+
+                                @foreach (var i in item.OrderDetails)
+                                {
+                                    <div class="item" style="display:flex;margin-bottom:30px">
+                                        <div class="" style="width: 300px;float:left">
+                                            <a target="_blank" href="~/DetailProduct/Index/@i.OrderDetail.ProductID" class="mb-1">@i.OrderDetail.ProductName</a>
+
+                                            <div class="d-flex">
+                                                <img src="@i.Product.UrlImg" class="img-thumbnail mr-3" style="width:80px; height:80px; object-fit:cover;" />
+                                                <div>
+                                                    <p class="mb-1">Số lượng: @i.OrderDetail.Qualiti</p>
+                                                    <p class="mb-0">Đơn giá: @i.OrderDetail.Price đ</p>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div style="width:35%">
+                                            <a target="_blank" style="display: block;float:right" href="~/DetailProduct/Index/@i.OrderDetail.ProductID">xem chi tiet</a>
+                                        </div>
+                                    </div>
+
+                                }
+                            </td>
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-3">
+            <div class="bg-light p-3 rounded shadow-sm">
+                <h5 class="text-primary font-weight-bold mb-3">Tài khoản</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-dark d-block mb-2">Thông tin tài khoản</a></li>
+                    <li><a href="#" class="text-dark d-block mb-2">Quản lý đơn hàng</a></li>
+                    <li><div  class="text-danger" id="dangxuat1" style="cursor:pointer">Đăng xuất</div></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script> 
+        $(document).ready(function () {
+            $(".btn-delete-order").click(function () {
+                var id = $(this).data('id');
+
+                var aler = confirm("bạn chắc chắn muốn hủy đơn hang !");
+                if (aler) {
+                    $.ajax({
+                        url: '/CustomerInfor/huyOrder',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                alert("huy don hang thanh cong!");
+                                location.reload();
+                            }
+                            console.log(rs);
+                        }
+                    })
+                }
+            });
+
+
+
+            $('#dangxuat1').click(function () {
+                var conf = confirm("Bạn chắc chắn muốn đăng xuất?");
+                if (conf) {
+                    $.ajax({
+                        url: '/User/DangXuat',
+                        type: "GET",
+                        success: function (rs) {
+                            if (rs.success) {
+                                alert("Xoá thành công");
+                                location.reload();
+                            } else {
+                                alert("Xoá thất bại");
+                            }
+                        },
+                        error: function () {
+                            alert("Gọi AJAX bị lỗi!");
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    }

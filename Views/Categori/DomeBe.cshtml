@@ -1,0 +1,88 @@
+﻿
+@model PagedList.IPagedList<WebApplication1.Models.Prodcuts>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "DomeBe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var listimg = ViewData["img"] as List<WebApplication1.Models.ImgProducts>;
+}
+
+<div class="gohome">
+    <div class="home">
+        <i class="fa-solid fa-house"></i>
+        <a href="viduj.html">Trang chủ</a>
+    </div>
+    <div class="dome"> ĐỒ MẸ & BÉ</div>
+</div>
+<div class="do-me-be">ĐỒ MẸ & BÉ</div>
+<div class="sision-two">
+    <h1 class="title">@ViewBag.title</h1>
+    <div class="container">
+        <ul class="inner-wrap">
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    var dem = 0;
+                    <li class="list1">
+                        <div class="box">
+                            @{
+                                foreach (var ke in listimg)
+                                {
+
+                                    if (ke.ProductID == item.ProductID)
+                                    {
+                                        if (dem == 0)
+                                        {
+                                            <div class="images1">
+                                                <a class="inner-images1" href="~/DetailProduct/Index?id=@item.ProductID"><img src="@ke.UrlImg" alt=""></a>
+                                            </div>
+                                            dem = 1;
+                                        }
+                                        else
+                                        {
+                                            <div class="images">
+                                                <a class="inner-images" href="~/DetailProduct/Index?id=@item.ProductID"><img src="@ke.UrlImg" alt=""></a>
+                                            </div>
+                                        }
+
+                                    }
+                                }
+                            }
+
+
+                            <a class="chu" href="">@item.ProductName</a>
+                            <div class="price">@item.Price₫</div>
+                        </div>
+                        <div class="mua">
+                            <div class="icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <div class="muadi btnCart" data-id="@item.ProductID">Mua Nhanh</div>
+                        </div>
+                    </li>
+                }
+
+
+            }
+
+
+
+        </ul>
+    </div>
+</div>
+
+
+<!-- Hiển thị phân trang -->
+<div class="pagination-container">
+    @Html.PagedListPager(Model, page => Url.Action("DomeBe", "Categori", new { page }),
+        new PagedListRenderOptions
+        {
+            Display = PagedListDisplayMode.IfNeeded, // Chỉ hiển thị khi cần
+            MaximumPageNumbersToDisplay = 3, // Chỉ hiển thị 3 trang
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never, // Ẩn nút về trang đầu tiên
+            DisplayLinkToLastPage = PagedListDisplayMode.Never, // Ẩn nút về trang cuối cùng
+            DisplayLinkToNextPage = PagedListDisplayMode.Always, // Luôn hiển thị nút `>`
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always, // Luôn hiển thị nút `<`
+            DisplayEllipsesWhenNotShowingAllPageNumbers = false // ✅ Bỏ dấu "..."
+        })
+</div>
+

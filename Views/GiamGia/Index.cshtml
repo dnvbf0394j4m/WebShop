@@ -1,0 +1,171 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var listimg = ViewData["img"] as List<WebApplication1.Models.ImgProducts>;
+
+    var promtion = ViewBag.promotion;
+    var convert = string.Format("{0:yyyy-MM-ddTHH:mm:ss}", promtion.datePromotion);
+}
+
+<div class="container6" style="position:relative">
+    <div style="position: absolute; right: -435px; top: -25px;">
+        <span>sắp xếp theo:</span>
+        <select id="sortOption">
+            <option value="0">mới nhất</option>
+            <option value="1">Giá giảm dần</option>
+            <option value="2">Giấ tăng dần</option>
+        </select>
+    </div>
+
+
+
+    <div class="text3">CHƯƠNG  TRÌNH  KHUYẾN  MÃI THÁNG  @string.Format("{0:MM}", @promtion.datePromotion) </div>
+    <div class="inner-date">
+        <div class="day">
+            <div class="day1">20</div>
+            <div class="day2">ngày</div>
+        </div>
+        <div class="day">
+            <div class="hour1">2</div>
+            <div class="hour2">giờ</div>
+        </div>
+        <div class="day">
+            <div class="milion1">20</div>
+            <div class="milion2">phút</div>
+        </div>
+        <div class="day">
+            <div class="secons1">20</div>
+            <div class="secons2">giây</div>
+        </div>
+    </div>
+</div>
+
+
+<div class="sision-two">
+
+    <div class="container">
+        <ul class="inner-wrap" id="productList">
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    var dem = 0;
+                    <li class="list1">
+                        <div class="box">
+                            @{
+                                foreach (var ke in listimg)
+                                {
+
+                                    if (ke.ProductID == item.ProductID)
+                                    {
+                                        if (dem == 0)
+                                        {
+                                            <div class="images1">
+                                                <a class="inner-images1" href="~/DetailProduct/Index?id=@item.ProductID"><img src="@ke.UrlImg" alt=""></a>
+                                            </div>
+                                            dem = 1;
+                                        }
+                                        else
+                                        {
+                                            <div class="images">
+                                                <a class="inner-images" href="~/DetailProduct/Index?id=@item.ProductID"><img src="@ke.UrlImg" alt=""></a>
+                                            </div>
+                                        }
+
+                                    }
+                                }
+                            }
+
+
+                            <a class="chu" href="">@item.ProductName</a>
+                            <div style="display:flex;align-items:center;justify-content:center">
+                                <span style="color: red; margin-left: 10px;margin-right:10px">
+                                    @(item.Discount >0 ?
+        ((item.Price) * (100 - item.Discount) / 100)?.ToString("N0") + "₫" : "")
+                                </span>
+                                <div class="price" style="text-decoration:@(item.Discount >0?"line-through":"none") ;">@String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", item.Price) VNĐ</div>
+
+
+                            </div>
+
+                            <!-- Giá đã giảm -->
+                            <!-- Phần trăm giảm (nếu muốn) -->
+                            @if (item.Discount > 0)
+                            {
+                                <span style="color: #e01b22; font-weight: bold; margin-left: 10px; display: flex; justify-content: center;font-size:13px ">
+                                    Giam @item.Discount%
+                                </span>
+                            }
+                        </div>
+                        <div class="mua">
+                            <div class="icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <div class="muadi btnCart" data-id="@item.ProductID">Mua Nhanh</div>
+                        </div>
+                    </li>
+                }
+
+
+            }
+
+
+
+        </ul>
+    </div>
+</div>
+
+
+@section Scripts
+{
+    <script>
+        var day1 = document.querySelector(".day1")
+        var hour1 = document.querySelector(".hour1")
+        var milion1 = document.querySelector(".milion1")
+        var secons1 = document.querySelector(".secons1")
+
+
+
+        setInterval(() => {
+            @*//const targetDtate =  new Date("June 1 2025 00:00");
+            @*alert(typeof(@convert))*@
+            var dateStr = "@convert";
+            const targetDtate = new Date(dateStr);
+
+            const cerentTime = new Date();
+            const timediffrent = targetDtate - cerentTime;
+            let calsecs = Math.floor(timediffrent / 1000) % 60;
+
+            let calmins = Math.floor(timediffrent / 1000 / 60) % 60;
+            let calhours = Math.floor(timediffrent / 1000 / 60 / 60) % 24;
+            let caldays = Math.floor(timediffrent / 1000 / 60 / 60 / 24);
+
+            day1.innerHTML = caldays;
+            hour1.innerHTML = calhours;
+            milion1.textContent = calmins;
+            secons1.innerHTML = calsecs;
+        }, 1000)
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            $('#sortOption').change(function () {
+                var selectedValue = $(this).val();
+
+                $.ajax({
+                    url: '/GiamGia/Sort',
+                    type: 'GET',
+                    data: { option: selectedValue },
+                    success: function (result) {
+                        // Gắn kết quả (HTML partial view) vào danh sách sản phẩm
+                        $('#productList').html(result);
+                    },
+                    error: function () {
+                        alert("Lỗi khi sắp xếp sản phẩm!");
+                    }
+                });
+            });
+        });
+    </script>
+
+}

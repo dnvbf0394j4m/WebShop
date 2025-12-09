@@ -1,0 +1,31 @@
+﻿@model WebApplication1.Models.TinTuc
+
+@{
+    ViewBag.Title = "Chitiet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container " style="margin-top:100px; max-width:1170px">
+   <p style="color:red;border-bottom:1px black solid;padding:10px">@Model.Name</p>
+    
+   <div class="d-flex align-items-center">
+       <i class="fa-regular fa-calendar-days"></i>
+       <p class="mb-0" style="margin-right:5px">Ngay dang</p>
+       <div>@Model.NgayDang</div>
+   </div>
+
+    <div class="mt-md-3" >
+        @Html.Raw(Model.NoiDung)
+    </div>
+
+
+        @*bai viet lien quan*@
+
+@*<div>
+    @Html.Action("BaiViet", "TinTuc")
+</div>*@
+
+       
+</div>
+

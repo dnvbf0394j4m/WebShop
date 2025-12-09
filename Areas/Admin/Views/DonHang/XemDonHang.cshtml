@@ -1,0 +1,16 @@
+﻿@model WebApplication1.Models.Orders
+@{
+    ViewBag.Title = "XemDonHang";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var customer = ViewBag.customer as WebApplication1.Models.Customers;
+    var listOrder = ViewBag.ListOrder as List<WebApplication1.Models.OrderDetail>;
+}
+
+
+@{ Html.RenderPartial("XemDonHang_PDF", Model); }
+
+
+<a href="@Url.Action("XemDonHangPDF", "DonHang", new { area = "Admin",id = Model.OrderID })" class="btn btn-danger" target="_blank">
+    Xuất đơn hàng (PDF)
+</a>
+

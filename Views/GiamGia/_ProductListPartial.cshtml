@@ -1,0 +1,68 @@
+﻿@model List<WebApplication1.Models.Prodcuts>
+@{
+    var listimg = ViewData["img"] as List<WebApplication1.Models.ImgProducts>;
+}
+
+
+@if (Model != null)
+{
+    foreach (var item in Model)
+    {
+        var dem = 0;
+        <li class="list1">
+            <div class="box">
+                @{
+                    foreach (var ke in listimg)
+                    {
+
+                        if (ke.ProductID == item.ProductID)
+                        {
+                            if (dem == 0)
+                            {
+                                <div class="images1">
+                                    <a class="inner-images1" href="~/DetailProduct/Index?id=@item.ProductID"><img src="@ke.UrlImg" alt=""></a>
+                                </div>
+                                dem = 1;
+                            }
+                            else
+                            {
+                                <div class="images">
+                                    <a class="inner-images" href="~/DetailProduct/Index?id=@item.ProductID"><img src="@ke.UrlImg" alt=""></a>
+                                </div>
+                            }
+
+                        }
+                    }
+                }
+
+
+                <a class="chu" href="">@item.ProductName</a>
+                <div style="display:flex;align-items:center;justify-content:center">
+                    <span style="color: red; margin-left: 10px;margin-right:10px">
+                        @(item.Discount >0 ?
+((item.Price) * (100 - item.Discount) / 100)?.ToString("N0") + "₫" : "")
+                    </span>
+                    <div class="price" style="text-decoration:@(item.Discount >0?"line-through":"none") ;">@String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", item.Price) VNĐ</div>
+
+
+                </div>
+
+                <!-- Giá đã giảm -->
+                <!-- Phần trăm giảm (nếu muốn) -->
+                @if (item.Discount > 0)
+                {
+                    <span style="color: #e01b22; font-weight: bold; margin-left: 10px; display: flex; justify-content: center;font-size:13px ">
+                        Giam @item.Discount%
+                    </span>
+                }
+            </div>
+            <div class="mua">
+                <div class="icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <div class="muadi btnCart" data-id="@item.ProductID">Mua Nhanh</div>
+            </div>
+        </li>
+    }
+
+
+}
+

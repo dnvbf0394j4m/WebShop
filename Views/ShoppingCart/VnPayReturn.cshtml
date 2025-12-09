@@ -1,0 +1,20 @@
+﻿@{
+    ViewBag.Title = "Kết quả thanh toán VNPAY";
+}
+
+<h2>Kết quả thanh toán</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Message
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        Thanh toán thành công! Vui lòng kiểm tra email để xem chi tiết đơn hàng.
+    </div>
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-primary">Quay về trang chủ</a>

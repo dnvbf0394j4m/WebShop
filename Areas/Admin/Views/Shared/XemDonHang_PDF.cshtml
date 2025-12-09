@@ -1,0 +1,66 @@
+﻿@model WebApplication1.Models.Orders
+@{
+    Layout = null;
+    var customer = ViewBag.customer as WebApplication1.Models.Customers;
+    var listOrder = ViewBag.ListOrder as List<WebApplication1.Models.OrderDetail>;
+}
+
+<style>
+    .title {
+        font-weight: bold;
+    }
+</style>
+
+<div style="flex: 1; background-color: #f2f2f2;padding-top:10px;padding-bottom:10px">
+    <div class="container" style="max-width:700px ;background-color:#fff">
+        <div>
+            <p class="title">Cảm ơn quý khách đã đặt hàng!</p>
+            <p>Đơn hàng <span style="color:dodgerblue">#@Model.OrderID</span> đã được tiếp nhận và đang trong quá trình xử lý.</p>
+            <div class="d-flex justify-content-between">
+                <div>
+                    <p class="title">Thông tin thanh toán</p>
+                    <p>Họ tên:@customer.FullName</p>
+                    <p>Số ĐT:@customer.Phone</p>
+                </div>
+
+                <div>
+                    <p class="title">Địa chỉ giao hàng</p>
+                    <p>@Model.Ward - @Model.District - @Model.City</p>
+                </div>
+            </div>
+
+            <p class="title">Phương thuc thanh toán:</p>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Đơn giá</th>
+                        <th>SL</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in listOrder)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", item.Price) VNĐ</td>
+                            <td>@item.Qualiti</td>
+                            <td align="right">@String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", item.Total) VNĐ</td>
+
+                        </tr>
+                    }
+                    <tr>
+                        <td align="right" colspan="3">Tổng tạm tính</td>
+                        <td align="right">@String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", Model.TotalPrice) VNĐ</td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+

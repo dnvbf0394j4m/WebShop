@@ -1,0 +1,40 @@
+﻿@model List<WebApplication1.Models.CartItem>
+
+<div class="static">
+    <div class="box5">
+        <div class="title">GIỎ HÀNG</div>
+        <div class="text cartnumber">
+            Bạn đang có <span id="text">@Model.Sum(x => x.mount)</span> sản phẩm trong giỏ hàng.
+        </div>
+        <table>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr data-id="@item.ProductID">
+                        <td>
+                            <a href="/DetailProduct/@item.ProductID">
+                                <img src="@item.ImgProduct" alt="" />
+                            </a>
+                            <div class="inner-box5">
+                                <p>@item.Name</p>
+                                <span id="money">@item.Price.ToString("N0")₫</span>
+                                <span style="text-decoration: line-through; color: gray;">
+                                    @item.Price?.ToString("N0")₫
+                                </span>
+
+                                
+                                <span class="gia1"> x @item.mount</span>
+                                <span class="delete">xóa</span>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="total">
+            <div class="text_total">TỔNG TIỀN TẠM TÍNH:</div>
+            <div id="price">@Model.Sum(x => x.Price * x.mount).ToString("N0")₫</div>
+        </div>
+    </div>
+</div>
+

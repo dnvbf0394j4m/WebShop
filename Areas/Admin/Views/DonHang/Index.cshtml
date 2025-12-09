@@ -1,0 +1,176 @@
+﻿@model IEnumerable<WebApplication1.Models.Orders>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var tran = ViewBag.tran;
+}
+@section header{
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <link href="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+
+}
+
+
+
+<label for="roleFilter">Lọc trạng thái:</label>
+<select id="roleFilter" class="form-control" style="width: 200px; display: inline-block; margin-left: 10px;">
+    <option value="">Chon tat ca</option>
+    @foreach (var i in tran)
+    {
+        <option value="@i.TransactStatusID">@i.Status</option>
+    }
+</select>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>
+
+                            ID Khách hàng
+                        </th>
+                        <th>
+                            Ngày đặt hàng
+                        </th>
+
+                        <th>
+                            Trạng thái
+                        </th>
+
+                        <th>
+                            Đã trả tiền
+                        </th>
+
+
+                        <th>
+                            Địa chỉ
+                        </th>
+
+                        <th>
+                            Tổng tiền
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustomerID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.OrderDate)
+                            </td>
+
+                            <td>
+                                
+                                @foreach(var a in tran)
+                {
+                    if(a.TransactStatusID == item.TransactStatusID)
+                    {<span>@a.Status</span>
+
+                    }
+                }
+                            </td>
+
+                            <td style="text-align:center">
+
+                                <i class="fa-solid @(item.Paid==true ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon "></i>
+                            </td>
+
+
+                            <td>
+                                @*@Html.DisplayFor(modelItem => item.Address)*@
+                                @{
+                                    var address = item.Ward + " - " + item.District + " - " + item.City;
+                                    <span>@address</span>
+                                }
+                            </td>
+
+                            <td>
+
+                                @String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", item.TotalPrice) VNĐ
+                            </td>
+                            <td>
+                                <button type="button" data-id="@item.OrderID" class="capnhatDH" data-toggle="modal" data-target="#myModal">Cập nhật</button> |
+                                @Html.ActionLink("Details", "XemDonHang", new { id = item.OrderID }) |
+                                @Html.ActionLink("Delete", "Delete", new { id = item.OrderID })
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="dilog">
+    <iframe id="myframe" style="border:0;width:100%;height:100%"></iframe>
+</div>
+
+@section Scripts{
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    <!-- Page level plugins -->
+    <script src="~/Areas/Admin/Data/vendor/datatables/jquery.dataTables.min.js"></script>
+
+    <script src="~/Areas/Admin/Data/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="~/Areas/Admin/Data/js/demo/datatables-demo.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            $('#dilog').dialog({
+                autoOpen: false,
+                show: "fade",
+                hide: "fade",
+                model: true,
+                height: '600',
+                width: '700',
+                resizable: true,
+                title: 'Cập nhật đơn hàng',
+                close: function () {
+                    window.location.reload();
+                }
+            })
+            $(document).on("click", ".capnhatDH", function () {
+                var id = $(this).data('id');
+                $('#myframe').attr("src", "/Admin/DonHang/SuaDonHang?id=" + id);
+                $('#dilog').dialog('open');
+            });
+        })
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            $("#roleFilter").on("change", function () {
+                var selectedRole = $(this).val();
+                $("#dataTable tbody tr").each(function () {
+                    var roleValue = $(this).find("td:eq(2)").text().trim();
+                    if (selectedRole === "" || roleValue === selectedRole) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        });
+
+        
+
+    </script>
+}

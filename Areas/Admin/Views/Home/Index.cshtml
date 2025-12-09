@@ -1,0 +1,134 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    
+
+
+
+   
+}
+
+@section header
+{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+}
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Trang tổng quan</h1>
+</div>
+
+<!-- Content Row -->
+<div class="row">
+    <!-- Tổng đơn hàng -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Tổng đơn hàng</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.TotalOrders</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-shopping-bag fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doanh thu -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Doanh thu hôm nay</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@String.Format(new System.Globalization.CultureInfo("en-US"), "{0:N0}", ViewBag.TodayRevenue) VNĐ</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-coins fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Khách hàng -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Tổng khách hàng</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.CustomerCount</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <canvas id="revenueChart"></canvas>
+    </div>
+    <div class="col-md-6" style="display:flex;justify-content:center">
+        <canvas id="orderStatusChart" style="max-width: 350px; max-height: 350px;"></canvas>
+    </div>
+
+</div>
+
+@section Scripts{
+    <script>
+        // 1. Biểu đồ cột - Doanh thu theo ngày
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'],
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: [1200000, 1500000, 1800000, 1000000, 900000, 2100000, 3000000], // <== Thay bằng dữ liệu thật từ ViewBag
+                    backgroundColor: '#4e73df'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString('vi-VN') + ' VNĐ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Biểu đồ tròn - Trạng thái đơn hàng
+        const statusCtx = document.getElementById('orderStatusChart').getContext('2d');
+        const statusChart = new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Đã giao', 'Đang xử lý', 'Đã hủy'],
+                datasets: [{
+                    label: 'Số đơn hàng',
+                   data: [@Html.Raw(Json.Encode(ViewBag.CountGiao)),
+                           @Html.Raw(Json.Encode(ViewBag.CountXuLy)),
+                           @Html.Raw(Json.Encode(ViewBag.CountHuy))],
+                    backgroundColor: ['#1cc88a', '#f6c23e', '#e74a3b']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+    }

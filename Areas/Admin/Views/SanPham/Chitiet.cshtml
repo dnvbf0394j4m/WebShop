@@ -1,0 +1,78 @@
+﻿@model WebApplication1.Models.Prodcuts
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary mb-4">Chi tiết sản phẩm</h2>
+
+<div class="card shadow-sm p-4">
+    <dl class="row">
+        <dt class="col-sm-3 font-weight-bold">Tên sản phẩm</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ProductName)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Mô tả ngắn</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ShortDesc)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Mô tả</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Danh mục</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.CatID)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Giá</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Price)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Giảm giá (%)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Discount)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Ảnh đại diện</dt>
+        <dd class="col-sm-9">
+            @if (!string.IsNullOrEmpty(Model.Thumb))
+            {
+                <img src="@Url.Content(Model.Thumb)" alt="Thumb" class="img-thumbnail" style="max-height:150px;" />
+            }
+            else
+            {
+                <span>Không có ảnh</span>
+            }
+        </dd>
+
+        <dt class="col-sm-3 font-weight-bold">Ngày tạo</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.DateCreate)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Ngày chỉnh sửa</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.DateMotified)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Nổi bật</dt>
+        <dd class="col-sm-9"><i class="fa-solid @(Model.Bestseller ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon"></i></dd>
+        
+
+        <dt class="col-sm-3 font-weight-bold">Hiển thị trang chủ</dt>
+        <dd class="col-sm-9"><i class="fa-solid @(Model.Homeflag ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon"></i></dd>
+
+        <dt class="col-sm-3 font-weight-bold">Đang hoạt động</dt>
+        <dd class="col-sm-9"><i class="fa-solid @(Model.Active ? "fa-check text-success" : "fa-xmark text-danger") toggle-icon"></i></dd>
+
+        <dt class="col-sm-3 font-weight-bold">Tags</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Tags)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Tiêu đề</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Title)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Alias</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Alias)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Mô tả meta</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.MetaDesc)</dd>
+
+        <dt class="col-sm-3 font-weight-bold">Tồn kho</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.uniStock)</dd>
+    </dl>
+</div>
+
+<div class="mt-4">
+    @Html.ActionLink("SuaSanPham", "SuaSanPham", new { id = Model.ProductID }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Quay lại danh sách", "DanhSach", null, new { @class = "btn btn-secondary ml-2" })
+</div>
